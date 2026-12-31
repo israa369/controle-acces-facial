@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+
+# Photos de visages : données personnelles, à ne jamais publier
+photos/
+
+# Base de données : contient les empreintes des visages
+*.db
+*.db-journal
+
+# Modèles à télécharger (voir README)
+modeles/
+
+# Clé de chiffrement
+*.key

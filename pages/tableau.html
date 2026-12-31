@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contrôle d'accès</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Contrôle d'accès</h1>
+    <form method="post" action="/deconnexion">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button class="discret">Se déconnecter</button>
+    </form>
+  </header>
+  <main>
+    {% if message %}<p class="alerte" role="status">{{ message }}</p>{% endif %}
+    {% if erreur %}<p class="alerte erreur" role="alert">{{ erreur }}</p>{% endif %}
+
+    <dl class="chiffres">
+      <div><dt>Personnes autorisées</dt><dd>{{ noms|length }}</dd></div>
+      <div><dt>Accès autorisés aujourd'hui</dt><dd>{{ autorises }}</dd></div>
+      <div><dt>Accès refusés aujourd'hui</dt><dd>{{ refuses }}</dd></div>
+    </dl>
+
+    <div class="colonnes">
+      <section>
+        <h2>Personnes</h2>
+        <form class="ajout" method="post" action="/personnes">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <label for="nom">Nom de la personne à inscrire</label>
+          <div>
+            <input id="nom" name="nom" maxlength="50" required>
+            <button>Inscrire</button>
+          </div>
+        </form>
+        <ul>
+          {% for nom in noms %}
+          <li>
+            <span>{{ nom }}</span>
+            <details>
+              <summary>Retirer</summary>
+              <form method="post" action="/personnes/supprimer">
+                <input type="hidden" name="csrf" value="{{ csrf }}">
+                <input type="hidden" name="nom" value="{{ nom }}">
+                <button class="danger">Confirmer</button>
+              </form>
+            </details>
+          </li>
+          {% else %}
+          <li>Aucune personne enregistrée.</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Derniers accès</h2>
+        <div class="defilement">
+          <table>
+            <thead><tr><th>Date</th><th>Personne</th><th>Résultat</th><th>Score</th></tr></thead>
+            <tbody>
+              {% for date, nom, autorise, score in historique %}
+              <tr>
+                <td>{{ date }}</td>
+                <td>{{ nom }}</td>
+                <td class="{{ 'oui' if autorise else 'non' }}">{{ 'Autorisé' if autorise else 'Refusé' }}</td>
+                <td>{{ '%.2f'|format(score) }}</td>
+              </tr>
+              {% else %}
+              <tr><td colspan="4">Aucun accès enregistré.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

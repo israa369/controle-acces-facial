@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion – Contrôle d'accès</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="connexion">
+    <h1>Contrôle d'accès</h1>
+    {% if erreur %}<p class="alerte erreur" role="alert">{{ erreur }}</p>{% endif %}
+    {% if premiere_fois %}
+    <p>Premier lancement : choisis le mot de passe administrateur ({{ longueur_min }} caractères minimum).</p>
+    <form method="post" action="/premier-mot-de-passe">
+      <label for="mot_de_passe">Mot de passe</label>
+      <input type="password" id="mot_de_passe" name="mot_de_passe" minlength="{{ longueur_min }}" autocomplete="new-password" required autofocus>
+      <label for="confirmation">Confirmation</label>
+      <input type="password" id="confirmation" name="confirmation" autocomplete="new-password" required>
+      <button>Créer le mot de passe</button>
+    </form>
+    {% else %}
+    <form method="post" action="/connexion">
+      <label for="mot_de_passe">Mot de passe administrateur</label>
+      <input type="password" id="mot_de_passe" name="mot_de_passe" autocomplete="current-password" required autofocus>
+      <button>Se connecter</button>
+    </form>
+    {% endif %}
+  </main>
+</body>
+</html>
