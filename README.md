@@ -2,8 +2,6 @@
 
 Prototype de contrôle d'accès : une caméra reconnaît les personnes enregistrées, autorise ou refuse l'accès et garde un historique. Une page web permet à l'administrateur de gérer les personnes.
 
-Projet personnel réalisé par Israa Hguig, étudiante en Master 1 Objets Connectés à l'Université de Poitiers.
-
 ## Fonctionnalités
 
 - **Inscription guidée** : la personne tourne la tête en cercle, et le programme garde 9 empreintes de son visage (de face et dans 8 directions).
@@ -75,13 +73,3 @@ curl.exe -L --create-dirs -o modeles/sface.onnx https://github.com/opencv/opencv
 - Mot de passe haché avec scrypt, connexion bloquée une minute après 5 erreurs.
 - Protection CSRF des formulaires, page accessible uniquement depuis l'ordinateur.
 
-## Limites
-
-- Une photo de bonne qualité peut tromper la caméra : il faudrait une caméra 3D ou infrarouge.
-- Le seuil a été réglé avec peu de personnes.
-- Il s'agit d'un prototype. Les données biométriques sont des données sensibles au sens du RGPD : un usage réel demanderait un cadre légal adapté.
-
-## Améliorations possibles
-
-- Commander une serrure ou des LED avec une carte STM32 ou Arduino.
-- Gérer des zones avec des droits différents.
